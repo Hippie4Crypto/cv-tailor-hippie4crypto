@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 1.5cm 1.6cm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.2pt; line-height: 1.4; color: #1a1a1a; margin: 0;
+  }
+  header { margin-bottom: 12px; }
+  h1 { font-size: 21pt; margin: 0 0 2px 0; letter-spacing: 0.3px; }
+  .subtitle { font-size: 11pt; color: #333; margin: 0 0 6px 0; font-weight: 600; }
+  .contact { font-size: 9.3pt; color: #444; margin: 0; }
+  h2 {
+    font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1px;
+    border-bottom: 1.4px solid #222; padding-bottom: 3px; margin: 16px 0 8px 0;
+  }
+  p { margin: 0 0 6px 0; }
+  .perfil { text-align: justify; }
+  .skills { line-height: 1.5; }
+  .role { margin: 0 0 1px 0; font-weight: 700; font-size: 10.4pt; }
+  .meta { font-size: 9pt; color: #555; margin: 0 0 4px 0; font-style: italic; }
+  /* list-style-position:inside keeps the bullet glyph inline with the text so ATS
+     parsers read "• text" in order, instead of detaching every marker (the
+     default "outside" marker is emitted as a separate text object in the PDF). */
+  ul { margin: 0 0 11px 0; padding-left: 16px; list-style-position: inside; }
+  li { margin: 0 0 2.5px 0; padding-left: 14px; text-indent: -14px; }
+  .job { margin-bottom: 10px; }
+  .edu-line { margin: 0 0 2px 0; }
+  .edu-meta { font-size: 9pt; color: #555; font-style: italic; }
+</style>
+</head>
+<body>
+  <!--
+    FILL THIS TEMPLATE. Keep the structure (single column, standard headings) for ATS safety.
+    - {{LANG}}: "es" or "en" matching the job posting language.
+    - SUBTITLE: tailor to the role title in the posting.
+    - PERFIL: 4-5 line summary rewritten toward the posting's priorities + keywords.
+    - SKILLS: pick from profile.md skills pool, using the posting's exact terms.
+    - Reorder/keep jobs by relevance. Reframe bullets in the posting's language and vocabulary.
+    - Keep only real facts from profile.md. No tables, columns, icons, or graphics.
+  -->
+  <header>
+    <h1>{{FULL_NAME}}</h1>
+    <p class="subtitle">SUBTITLE_HERE</p>
+    <p class="contact">{{LOCATION}} &nbsp;·&nbsp; {{EMAIL}} &nbsp;·&nbsp; {{PHONE}} &nbsp;·&nbsp; {{LINKEDIN}}</p>
+  </header>
+
+  <h2>HEADING_PROFILE</h2>
+  <p class="perfil">PROFILE_PARAGRAPH</p>
+
+  <h2>HEADING_SKILLS</h2>
+  <p class="skills">SKILL · SKILL · SKILL</p>
+
+  <h2>HEADING_EXPERIENCE</h2>
+
+  <div class="job">
+    <p class="role">ROLE | COMPANY (context)</p>
+    <p class="meta">DATES · Remote</p>
+    <ul>
+      <li>Bullet, achievement-first, metric when available, no em dashes.</li>
+    </ul>
+  </div>
+
+  <!-- repeat .job blocks -->
+
+  <h2>HEADING_EDUCATION</h2>
+  <p class="edu-line"><strong>{{DEGREE}}</strong> | {{INSTITUTION}}</p>
+  <p class="edu-meta">{{EDU_DATES}}</p>
+
+  <h2>HEADING_LANGUAGES</h2>
+  <p>LANGUAGES_LINE</p>
+
+</body>
+</html>
